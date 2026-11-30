@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Bloco de notas Kanban com autenticação e Firebase." />
+    <title>Notas Kanban</title>
+    <script type="module" src="/src/main.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Pular para o conteúdo</a>
+
+    <header class="site-header">
+      <a class="brand" href="/" aria-label="Notas Kanban — início">
+        <span class="brand__mark" aria-hidden="true">NK</span>
+        <span><strong>Notas Kanban</strong><small>Firebase na prática</small></span>
+      </a>
+      <button id="theme-toggle" class="button button--ghost" type="button" aria-label="Alternar tema">🌙 Tema</button>
+    </header>
+
+    <main id="main-content" class="page-shell">
+      <section id="auth-view" class="auth-layout" aria-labelledby="auth-title">
+        <div class="hero-copy">
+          <p class="eyebrow">Projeto de referência</p>
+          <h1>Organize suas anotações do começo ao fim.</h1>
+          <p>Entre na sua conta, crie notas privadas e acompanhe o trabalho em um quadro com três etapas.</p>
+          <ul class="feature-list">
+            <li>Autenticação por e-mail e senha</li>
+            <li>Dados privados por usuário</li>
+            <li>Arrastar e soltar com alternativa por botões</li>
+            <li>Atualização em tempo real</li>
+          </ul>
+        </div>
+
+        <form id="auth-form" class="panel auth-card" novalidate>
+          <p class="eyebrow">Acesso seguro</p>
+          <h2 id="auth-title">Entrar</h2>
+          <p id="auth-description">Use sua conta para acessar suas próprias notas.</p>
+
+          <label for="email">E-mail</label>
+          <input id="email" name="email" type="email" autocomplete="email" required />
+
+          <label for="password">Senha</label>
+          <input id="password" name="password" type="password" autocomplete="current-password" minlength="6" required />
+
+          <p id="auth-feedback" class="feedback" role="status" aria-live="polite"></p>
+          <button id="auth-submit" class="button button--primary button--full" type="submit">Entrar</button>
+          <button id="auth-toggle" class="button button--ghost button--full" type="button">Ainda não tenho conta</button>
+          <button id="reset-password" class="link-button" type="button">Esqueci minha senha</button>
+        </form>
+      </section>
+
+      <section id="app-view" class="app-view" aria-labelledby="board-title" hidden>
+        <div class="app-toolbar">
+          <div>
+            <p class="eyebrow">Área autenticada</p>
+            <h1 id="board-title">Meu quadro de notas</h1>
+            <p>Conectado como <strong id="user-email"></strong></p>
+          </div>
+          <button id="logout" class="button button--ghost" type="button">Sair</button>
+        </div>
+
+        <form id="note-form" class="panel note-form" novalidate>
+          <div>
+            <label for="note-title">Título da nota</label>
+            <input id="note-title" name="title" maxlength="80" required placeholder="Ex.: Revisar regras do Firestore" />
+          </div>
+          <div>
+            <label for="note-content">Descrição</label>
+            <textarea id="note-content" name="content" maxlength="1000" rows="3" placeholder="Detalhes opcionais"></textarea>
+          </div>
+          <div class="note-form__actions">
+            <button id="save-note" class="button button--primary" type="submit">Adicionar nota</button>
+            <button id="cancel-edit" class="button button--ghost" type="button" hidden>Cancelar edição</button>
+          </div>
+          <p id="note-feedback" class="feedback" role="status" aria-live="polite"></p>
+        </form>
+
+        <div id="board-feedback" class="sr-only" role="status" aria-live="polite"></div>
+        <div id="kanban-board" class="kanban-board" aria-label="Quadro Kanban">
+          <section class="kanban-column" data-status="pendente" aria-labelledby="heading-pendente">
+            <header><h2 id="heading-pendente"><span class="status-dot status-dot--pending"></span>Pendente</h2><span class="counter" data-counter="pendente">0</span></header>
+            <div class="notes-list" data-list="pendente" aria-label="Notas pendentes"></div>
+          </section>
+          <section class="kanban-column" data-status="desenvolvimento" aria-labelledby="heading-desenvolvimento">
+            <header><h2 id="heading-desenvolvimento"><span class="status-dot status-dot--doing"></span>Desenvolvimento</h2><span class="counter" data-counter="desenvolvimento">0</span></header>
+            <div class="notes-list" data-list="desenvolvimento" aria-label="Notas em desenvolvimento"></div>
+          </section>
+          <section class="kanban-column" data-status="concluido" aria-labelledby="heading-concluido">
+            <header><h2 id="heading-concluido"><span class="status-dot status-dot--done"></span>Concluído</h2><span class="counter" data-counter="concluido">0</span></header>
+            <div class="notes-list" data-list="concluido" aria-label="Notas concluídas"></div>
+          </section>
+        </div>
+      </section>
+    </main>
+
+    <footer>Projeto educacional • Firebase Authentication, Firestore e Hosting</footer>
+  </body>
+</html>
